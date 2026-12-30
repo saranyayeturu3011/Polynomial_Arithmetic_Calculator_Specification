@@ -1,33 +1,50 @@
+# 🧮 Polynomial Arithmetic Calculator in C
 
-# Polynomial Arithmetic Calculator in C
+<p align="center">
+  <b>A Menu-Driven Polynomial Calculator Using Singly Linked Lists</b>
+  <br>
+  Perform polynomial addition, subtraction, multiplication, and evaluation using C programming.
+</p>
 
-## Project Description
+---
 
-The Polynomial Arithmetic Calculator is a C programming project that performs arithmetic operations on polynomials using a **Singly Linked List**.
+## 📌 About the Project
 
-Each polynomial term is stored as a node containing its coefficient, exponent, and a pointer to the next node. The terms are maintained in descending order of exponents.
+The **Polynomial Arithmetic Calculator** is a menu-driven C application developed using a **Singly Linked List** to represent and manipulate polynomials.
 
-The project supports polynomial addition, subtraction, multiplication, and evaluation.
+Each polynomial is stored as a collection of nodes containing a coefficient, exponent, and pointer to the next node. The program uses dynamic memory allocation to create and manage polynomial terms.
 
-## Features
+It supports arithmetic operations, handles repeated exponents, and allows polynomial expressions to be evaluated for a given value of `x`.
 
-- **Dynamic Memory Allocation:** Creates nodes dynamically using `malloc()`.
-- **Ordered Insertion:** Stores polynomial terms in descending order of exponents.
-- **Polynomial Addition:** Adds two polynomials.
-- **Polynomial Subtraction:** Subtracts the second polynomial from the first.
-- **Polynomial Multiplication:** Multiplies two polynomials and combines like terms.
-- **Polynomial Evaluation:** Calculates the value of a polynomial for a given value of x.
-- **Memory Management:** Frees dynamically allocated memory after operations.
+## ✨ Key Features
 
-## Data Structure Used
+- 🔹 **Dynamic Memory Allocation** – Creates polynomial nodes dynamically using `malloc()`.
+- 🔹 **Ordered Insertion** – Maintains terms in descending order of exponents.
+- 🔹 **Duplicate Term Handling** – Combines coefficients of terms with the same exponent.
+- 🔹 **Zero Coefficient Handling** – Ignores terms with zero coefficients.
+- 🔹 **Negative Exponents** – Supports terms with negative exponents.
+- 🔹 **Polynomial Addition** – Adds two polynomial expressions.
+- 🔹 **Polynomial Subtraction** – Calculates the difference between two polynomials.
+- 🔹 **Polynomial Multiplication** – Performs multiplication of polynomial terms.
+- 🔹 **Polynomial Evaluation** – Calculates the value of a polynomial for a given `x`.
+- 🔹 **Operation Evaluation** – Evaluates the result of addition, subtraction, or multiplication at a given `x`.
 
-**Singly Linked List**
+## 🛠️ Technologies & Concepts
 
-Each node contains:
+| Category | Used |
+|---|---|
+| Language | C |
+| Data Structure | Singly Linked List |
+| Memory Management | Dynamic Memory Allocation |
+| Concepts | Structures, Pointers, Linked List Traversal |
+| Compiler | GCC |
+| Libraries | `stdio.h`, `stdlib.h`, `math.h` |
 
-- `coeff` – Stores the coefficient of the term.
-- `exp` – Stores the exponent of the term.
-- `next` – Points to the next node.
+## 🔗 Data Structure Representation
+
+A Singly Linked List is used to store each polynomial term.
+
+### Node Structure
 
 ```c
 typedef struct polynomial
@@ -38,83 +55,195 @@ typedef struct polynomial
 } poly;
 ```
 
-## Operations Performed
+Each node contains:
 
-Consider two example polynomials:
+- `coeff` – Coefficient of the polynomial term.
+- `exp` – Exponent of the polynomial term.
+- `next` – Pointer to the next node.
 
-**P1(x) = 3x³ + 4x² + 5**
+### Example
 
-**P2(x) = 2x² + x + 2**
+Polynomial:
 
-The calculator performs the following operations:
+`P(x) = 5x³ + 4x² + 2`
 
-1. **Addition**
+Linked List Representation:
 
-   P1(x) + P2(x)
-
-   = 3x³ + 6x² + x + 7
-
-2. **Subtraction**
-
-   P1(x) - P2(x)
-
-   = 3x³ + 2x² - x + 3
-
-3. **Multiplication**
-
-   P1(x) × P2(x)
-
-   = 6x⁵ + 11x⁴ + 6x³ + 18x² + 5x + 10
-
-4. **Evaluation**
-
-   Calculates the numerical value of a polynomial for a given value of x.
-
-   For example, at x = 2:
-
-   P1(2) = 3(2³) + 4(2²) + 5 = 45
-
-## Compilation and Execution
-
-Compile the program using GCC:
-
-```bash
-gcc main.c -o poly_calc -lm
+```text
++-------+-----+------+
+|   5   |  3  |  o---|---->
++-------+-----+------+
+                       |
+                       v
++-------+-----+------+
+|   4   |  2  |  o---|---->
++-------+-----+------+
+                       |
+                       v
++-------+-----+------+
+|   2   |  0  | NULL |
++-------+-----+------+
 ```
 
-Run the executable:
+## 🎯 Application Menu
+
+The program provides a simple menu-driven interface.
+
+```text
+*******MENU*********
+1. Addition
+2. Subtraction
+3. Multiplication
+4. Evaluation
+5. Polynomial Evaluation
+6. EXIT
+```
+
+### 📖 Operations Explained
+
+**1. Addition**
+
+Adds two polynomials by comparing their exponents and combining coefficients of matching powers.
+
+**2. Subtraction**
+
+Subtracts the second polynomial from the first and combines terms having the same exponent.
+
+**3. Multiplication**
+
+Multiplies the terms of two polynomials and combines terms with matching resulting exponents.
+
+**4. Evaluation**
+
+Accepts a polynomial and a value of `x`, then calculates its numerical result.
+
+**5. Polynomial Evaluation**
+
+Provides an additional menu to evaluate the addition, subtraction, or multiplication of two polynomials at a given value of `x`.
+
+**6. Exit**
+
+Terminates the application.
+
+## 💻 Sample Execution
+
+### Polynomial Addition
+
+**Input Polynomials:**
+
+```text
+POLYNOMIAL 1:
+x^9+5x^3+4x^1+x^-1
+
+POLYNOMIAL 2:
+9x^4+3x^3
+```
+
+**Output:**
+
+```text
+POLYNOMIAL ADDITION:
+x^9+9x^4+8x^3+4x^1+x^-1
+```
+
+### Polynomial Subtraction
+
+```text
+POLYNOMIAL 1:
+-x^2+5
+
+POLYNOMIAL 2:
+3x^4
+```
+
+**Output:**
+
+```text
+POLYNOMIAL SUBTRACTION:
+-3x^4-1x^2+5x^0
+```
+
+### Polynomial Evaluation
+
+**Input:**
+
+```text
+Polynomial:
+4x^2+3x^1+3x^-1
+
+Enter the x value:
+2
+```
+
+**Calculation:**
+
+```text
+4(2)^2+3(2)^1+3(2)^-1
+```
+
+**Output:**
+
+```text
+Result is 23
+```
+
+## ⚙️ How to Run
+
+**Step 1: Clone the repository**
+
+```bash
+git clone <repository-url>
+```
+
+**Step 2: Navigate to the project directory**
+
+```bash
+cd <project-folder>
+```
+
+**Step 3: Compile the program**
+
+```bash
+gcc -Wall -o poly_calc main.c -lm
+```
+
+**Step 4: Run the application**
 
 ```bash
 ./poly_calc
 ```
 
-## Sample Output
+## 🧠 Memory Management
 
-```text
-Polynomial 1: 3x^3 + 4x^2 + 5
-Polynomial 2: 2x^2 + x + 2
+Memory is allocated dynamically for polynomial nodes.
 
-Addition:
-3x^3 + 6x^2 + x + 7
+- `malloc()` – Allocates memory for new nodes.
+- `free()` – Releases allocated memory after operations.
 
-Subtraction:
-3x^3 + 2x^2 - x + 3
+Proper memory management helps prevent memory leaks.
 
-Multiplication:
-6x^5 + 11x^4 + 6x^3 + 18x^2 + 5x + 10
+## 📚 Concepts Learned
 
-Evaluation at x = 2:
-P1(2) = 45
-P2(2) = 12
-```
+Through this project, I gained practical understanding of:
 
-## Technologies Used
+- Singly Linked List implementation.
+- Structures and pointers in C.
+- Dynamic memory allocation.
+- Insertion and traversal of linked lists.
+- Polynomial arithmetic operations.
+- Handling duplicate terms and negative exponents.
+- Memory deallocation.
 
-- Programming Language: C
-- Data Structure: Singly Linked List
-- Compiler: GCC
-- Libraries: stdio.h, stdlib.h, math.h
+## 🏁 Conclusion
 
-## Author
+The Polynomial Arithmetic Calculator demonstrates how a mathematical problem can be implemented using dynamic data structures in C.
 
-Yeturu Saranya
+By using Singly Linked Lists, the application efficiently represents polynomial terms and performs different arithmetic operations through a menu-driven interface.
+
+---
+
+<p align="center">
+  <b>Developed by Yeturu Saranya</b>
+  <br>
+  <i>Learning Data Structures Through Practical Implementation 💻</i>
+</p>
