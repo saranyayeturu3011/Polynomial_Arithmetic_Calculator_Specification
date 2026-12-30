@@ -189,31 +189,57 @@ Result is 23
 
 ## ⚙️ How to Run
 
-**Step 1: Clone the repository**
+Follow these steps to compile and execute the project.
+
+### Step 1: Download the Project
+
+Download all the project files, including:
+
+- All `.c` source files
+- All `.h` header files
+- `Makefile`
+
+Place all these files inside a single folder.
+
+### Step 2: Navigate to the Project Directory
+
+Open the terminal and move into the project folder:
 
 ```bash
-git clone <repository-url>
+cd mini_1
 ```
 
-**Step 2: Navigate to the project directory**
+### Step 3: Compile Using Makefile
+
+Run the following command:
 
 ```bash
-cd <project-folder>
+make
 ```
 
-**Step 3: Compile the program**
+The Makefile automatically compiles all the required source files and generates a single executable named:
+
+```text
+mini_
+```
+
+### Step 4: Execute the Program
+
+Run the generated executable:
 
 ```bash
-gcc -Wall -o poly_calc main.c -lm
+./mini_
 ```
 
-**Step 4: Run the application**
+### Step 5: Clean Generated Files (Optional)
+
+To remove the generated object files and executable, run:
 
 ```bash
-./poly_calc
+make clean
 ```
 
-## 🧠 Memory Management
+**Note:** Make sure all source files, header files, and the Makefile are present in the same project folder before running the `make` command.## 🧠 Memory Management
 
 Memory is allocated dynamically for polynomial nodes.
 
